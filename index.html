@@ -1,0 +1,779 @@
+<!-- ... existing code ... -->
+    <!-- Header & Navigasi -->
+    <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur border-b border-navy-800 text-white shadow-lg">
+<!-- ... existing code ... -->
+          <div class="w-px h-6 bg-navy-700 mx-1"></div>
+          <button onclick="openLoginOrAdmin()" class="px-4 py-2 rounded-xl text-sm font-bold bg-gradient-to-r from-gold-400 to-orange-500 text-navy-950 hover:from-gold-500 hover:to-orange-600 shadow-md transition flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span id="header-auth-label">Login Admin / Sekolah</span>
+          </button>
+        </nav>
+
+        <!-- Mobile Quick Login -->
+        <button onclick="openLoginOrAdmin()" class="md:hidden px-3 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-gold-400 to-orange-500 text-navy-950 flex items-center gap-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Login</span>
+        </button>
+      </div>
+    </header>
+<!-- ... existing code ... -->
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-8 mt-auto border-t border-navy-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div class="text-center sm:text-left">
+          <div class="text-white font-bold text-sm">SIMPO SD Kec. Purwasari 2026</div>
+          <div class="mt-1">KKG PJOK SD Korwilcambidik Kecamatan Purwasari, Kabupaten Karawang</div>
+          <div id="footer-storage-status" class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] text-emerald-400 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Tersimpan di LocalStorage
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="openTVMode()" class="hover:text-gold-400 transition">Mode Layar TV</button>
+          <button onclick="openModal('modal-panduan')" class="hover:text-gold-400 transition">Panduan</button>
+          <button onclick="openLoginOrAdmin()" class="hover:text-gold-400 transition">Login Admin / Sekolah</button>
+        </div>
+      </div>
+    </footer>
+<!-- ... existing code ... -->
+    <!-- Admin Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleAdminSidebar(true)" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 text-slate-700">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <h2 id="admin-page-title" class="text-base sm:text-lg font-extrabold text-navy-900">Dashboard Admin</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="admin-storage-status" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tersimpan di LocalStorage
+          </span>
+          <div id="admin-avatar-badge" class="w-8 h-8 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-xs">AD</div>
+        </div>
+      </header>
+      <main id="admin-content" class="p-4 sm:p-6 flex-1 max-w-7xl w-full mx-auto">
+        <!-- Populated by JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- Modal Login Multi-Role (Admin & Akun Sekolah) -->
+  <div id="modal-login" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-navy-900 text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Akses SIMPO SD Purwasari 2026</h3>
+          <p class="text-xs text-slate-300">Login Admin atau Akun Sekolah (NPSN)</p>
+        </div>
+        <button onclick="closeModal('modal-login')" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <!-- Switch Tab Login / Daftar Akun Sekolah -->
+      <div class="grid grid-cols-2 border-b border-slate-200 text-xs font-bold">
+        <button id="auth-tab-login" onclick="switchAuthTab('login')" class="py-3 bg-white text-navy-900 border-b-2 border-navy-900">Masuk (Login)</button>
+        <button id="auth-tab-register" onclick="switchAuthTab('register')" class="py-3 bg-slate-50 text-slate-500 hover:text-navy-900">Daftar Akun Sekolah</button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="p-5 space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 space-y-1">
+          <div><strong>Admin:</strong> Username <code class="font-bold bg-amber-100 px-1 rounded">admin</code> | Password <code class="font-bold bg-amber-100 px-1 rounded">admin</code></div>
+          <div><strong>Akun Sekolah:</strong> Gunakan <strong>NPSN</strong> sekolah (contoh demo: <code class="font-bold bg-amber-100 px-1 rounded">20236601</code> / <code class="font-bold bg-amber-100 px-1 rounded">123456</code>).</div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Username / NPSN</label>
+          <input id="login-user" type="text" required value="admin" placeholder="admin atau NPSN sekolah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input id="login-pass" type="password" required value="admin" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-navy-800 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-navy-900 to-navy-700 text-white font-bold text-sm hover:opacity-95 transition">
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <!-- Form Registrasi Akun Sekolah -->
+      <form id="form-register" onsubmit="handleRegisterSchoolAccount(event)" class="hidden p-5 space-y-3 max-h-[70vh] overflow-y-auto">
+        <p class="text-xs text-slate-500">Buat akun sekolah baru menggunakan <strong>NPSN</strong> untuk melengkapi data sekolah & mendaftarkan atlet.</p>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">NPSN (sebagai Username)</label>
+          <input id="reg-npsn" type="text" required placeholder="Contoh: 20236630" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Sekolah</label>
+          <input id="reg-name" type="text" required placeholder="Contoh: SDN Purwasari IV" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+            <select id="reg-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+              <option value="Negeri">Negeri</option>
+              <option value="Swasta">Swasta</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+            <input id="reg-pass" type="password" required minlength="4" placeholder="Min. 4 karakter" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+          Daftar & Masuk sebagai Akun Sekolah
+        </button>
+      </form>
+    </div>
+  </div>
+<!-- ... existing code ... -->
+  <script>
+    const STORAGE_KEY = 'simpo_purwasari_sd_2026_state';
+    const STORAGE_META_KEY = 'simpo_purwasari_sd_2026_last_saved';
+
+    const CATEGORIES = [
+      'Atletik Kids Putra',
+      'Atletik Kids Putri',
+      'Bulutangkis Putra',
+      'Bulutangkis Putri',
+      'Tenis Meja Putra',
+      'Tenis Meja Putri',
+      'Renang Putra',
+      'Renang Putri',
+      'Pencak Silat Putra',
+      'Pencak Silat Putri',
+      'Karate Putra',
+      'Karate Putri',
+      'Senam Putra',
+      'Senam Putri',
+      'Futsal SD Putra',
+      'Bola Voli Mini Putri'
+    ];
+
+    const DEFAULT_DATA = {
+      settings: {
+        title: 'SIMPO SD Kec. Purwasari 2026',
+        eventDate: '18 – 20 Desember 2026',
+        deadline: '12 Desember 2026',
+        regStatus: 'Dibuka',
+        totalAthletesStat: 0,
+        totalTeamsStat: 0
+      },
+      schools: [
+        { id: 'sd-1', npsn: '20236601', name: 'SDN Purwasari I', status: 'Negeri', district: 'Purwasari', address: 'Jl. Raya Purwasari', phone: '081234567890', manager: 'Budi Santoso', official: 'Siti Aminah', logo: '' }
+      ],
+      athletes: [],
+      matches: [],
+      medals: [],
+      auditLogs: [
+        { time: '2026-12-18 07:30', user: 'Admin', action: 'Inisialisasi portal SIMPO SD Kec. Purwasari 2026 (29 SD Negeri & Swasta).' },
+        { time: '2026-12-18 09:05', user: 'Operator 1', action: 'Input skor akhir Futsal SD Putra (SDN Purwasari I 3 - 1 SDN Cengkong I).' }
+      ],
+      users: [
+        { id: 'u-admin', username: 'admin', password: 'admin', role: 'admin', schoolId: null, name: 'Administrator KKG PJOK' },
+        { id: 'u-demo-sd1', username: '20236601', password: '123456', role: 'school', schoolId: 'sd-1', name: 'Operator SDN Purwasari I' }
+      ]
+    };
+
+    let state = loadState();
+    let currentUser = null; // { role: 'admin' | 'school', username, schoolId, name }
+    let isLoggedIn = false;
+    let activePublicTab = 'jadwal';
+    let selectedCategoryFilter = 'Semua Kategori';
+    let schoolStatusFilter = 'Semua'; // 'Semua' | 'Negeri' | 'Swasta'
+    let schoolSearchQuery = '';
+    let athleteSearchQuery = '';
+    let activeAdminSection = 'dashboard';
+    let refreshSecondsLeft = 30;
+    let logoUploadBase64 = '';
+    let schoolProfileLogoBase64 = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.users) parsed.users = JSON.parse(JSON.stringify(DEFAULT_DATA.users));
+          return parsed;
+        }
+      } catch (e) {
+        console.error('Gagal membaca localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function updateStorageIndicators() {
+      const last = localStorage.getItem(STORAGE_META_KEY) || new Date().toLocaleTimeString('id-ID', { hour12: false });
+      const text = `Tersimpan di LocalStorage • Terakhir diperbarui: ${last}`;
+      const adminEl = document.getElementById('admin-storage-status');
+      const footerEl = document.getElementById('footer-storage-status');
+      if (adminEl) adminEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> ${text}`;
+      if (footerEl) footerEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${text}`;
+    }
+
+    function saveState(showNotice = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const ts = new Date().toLocaleTimeString('id-ID', { hour12: false });
+        localStorage.setItem(STORAGE_META_KEY, ts);
+        updateStorageIndicators();
+        if (showNotice) showToast('Semua perubahan berhasil disimpan ke LocalStorage!');
+      } catch (e) {
+        showToast('Penyimpanan penuh atau tidak tersedia.', 'error');
+      }
+    }
+
+    function addLog(action) {
+      const now = new Date();
+      const ts = now.toISOString().slice(0, 16).replace('T', ' ');
+      const actor = currentUser ? `${currentUser.role === 'admin' ? 'Admin' : currentUser.name}` : 'Sistem';
+      state.auditLogs.unshift({ time: ts, user: actor, action });
+      if (state.auditLogs.length > 50) state.auditLogs.pop();
+      saveState();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container') || (() => {
+        const div = document.createElement('div');
+        div.id = 'toast-container';
+        div.className = 'fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none';
+        document.body.appendChild(div);
+        return div;
+      })();
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-3 rounded-xl shadow-lg text-xs font-bold pointer-events-auto transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function openLoginOrAdmin() {
+      if (isLoggedIn) showAdminView();
+      else {
+        switchAuthTab('login');
+        openModal('modal-login');
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('auth-tab-login').className = isLogin
+        ? 'py-3 bg-white text-navy-900 border-b-2 border-navy-900'
+        : 'py-3 bg-slate-50 text-slate-500 hover:text-navy-900';
+      document.getElementById('auth-tab-register').className = !isLogin
+        ? 'py-3 bg-white text-navy-900 border-b-2 border-navy-900'
+        : 'py-3 bg-slate-50 text-slate-500 hover:text-navy-900';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value.trim();
+      const found = (state.users || []).find(acc => acc.username === u && acc.password === p);
+      if (found) {
+        currentUser = found;
+        isLoggedIn = true;
+        closeModal('modal-login');
+        document.getElementById('header-auth-label').textContent = found.role === 'admin' ? 'Panel Admin' : 'Dashboard Sekolah';
+        document.getElementById('admin-avatar-badge').textContent = found.role === 'admin' ? 'AD' : 'SD';
+        activeAdminSection = found.role === 'admin' ? 'dashboard' : 'school-dashboard';
+        showToast(`Login berhasil! Selamat datang, ${found.name}.`);
+        addLog(`${found.name} masuk ke sistem.`);
+        showAdminView();
+      } else {
+        showToast('Username/NPSN atau kata sandi salah!', 'error');
+      }
+    }
+
+    function handleRegisterSchoolAccount(e) {
+      e.preventDefault();
+      const npsn = document.getElementById('reg-npsn').value.trim();
+      const name = document.getElementById('reg-name').value.trim();
+      const status = document.getElementById('reg-status').value;
+      const password = document.getElementById('reg-pass').value.trim();
+
+      if ((state.users || []).some(acc => acc.username === npsn)) {
+        showToast('Akun dengan NPSN tersebut sudah terdaftar. Silakan Login.', 'error');
+        return;
+      }
+
+      let school = state.schools.find(s => s.npsn === npsn);
+      if (!school) {
+        school = {
+          id: 'sd-' + Date.now(),
+          npsn,
+          name,
+          status,
+          district: 'Purwasari',
+          address: '',
+          phone: '-',
+          manager: 'Guru PJOK',
+          official: 'Kepala Sekolah',
+          logo: ''
+        };
+        state.schools.unshift(school);
+      }
+
+      const newUser = {
+        id: 'u-' + Date.now(),
+        username: npsn,
+        password,
+        role: 'school',
+        schoolId: school.id,
+        name: `Operator ${school.name}`
+      };
+      if (!state.users) state.users = [];
+      state.users.push(newUser);
+      currentUser = newUser;
+      isLoggedIn = true;
+      closeModal('modal-login');
+      document.getElementById('header-auth-label').textContent = 'Dashboard Sekolah';
+      document.getElementById('admin-avatar-badge').textContent = 'SD';
+      activeAdminSection = 'school-dashboard';
+      addLog(`Registrasi akun sekolah baru: ${school.name} (NPSN ${npsn}).`);
+      showToast(`Akun sekolah ${school.name} berhasil dibuat!`);
+      showAdminView();
+    }
+
+    function logoutAdmin() {
+      isLoggedIn = false;
+      currentUser = null;
+      document.getElementById('header-auth-label').textContent = 'Login Admin / Sekolah';
+      goToPublic();
+      showToast('Anda telah keluar dari akun.', 'info');
+    }
+<!-- ... existing code ... -->
+    const SCHOOL_MENU = [
+      { id: 'school-dashboard', label: 'Dashboard Sekolah', icon: 'layout-dashboard' },
+      { id: 'school-profile', label: 'Profil & Logo Sekolah', icon: 'school' },
+      { id: 'school-athletes', label: 'Atlet & Peserta', icon: 'users' },
+      { id: 'school-matches', label: 'Jadwal & Medali', icon: 'trophy' }
+    ];
+
+    const ADMIN_MENU = [
+      { id: 'dashboard', label: 'Dashboard Utama', icon: 'layout-dashboard' },
+      { id: 'pengaturan', label: 'Pengaturan & Backup', icon: 'settings' },
+      { id: 'laporan', label: 'Audit Log & Laporan', icon: 'file-text' }
+    ];
+
+    function showAdminView() {
+      const pub = document.getElementById('public-view');
+      const adm = document.getElementById('admin-view');
+      if (pub) pub.classList.add('hidden');
+      if (adm) adm.classList.remove('hidden');
+      renderAdminNav();
+      renderAdminSection(activeAdminSection);
+      if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+    }
+
+    function goToPublic() {
+      const pub = document.getElementById('public-view');
+      const adm = document.getElementById('admin-view');
+      if (adm) adm.classList.add('hidden');
+      if (pub) pub.classList.remove('hidden');
+      refreshAllPublic();
+    }
+
+    function toggleAdminSidebar(show) {
+      const sb = document.getElementById('admin-sidebar');
+      if (!sb) return;
+      if (show) sb.classList.remove('-translate-x-full');
+      else sb.classList.add('-translate-x-full');
+    }
+
+    function openTVMode() {
+      showToast('Mode Layar TV siap digunakan.', 'info');
+    }
+
+    function statusBadge(status) {
+      const s = (status || '').toLowerCase();
+      if (s === 'selesai') return '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Selesai</span>';
+      if (s === 'live' || s === 'berlangsung') return '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[11px] font-bold animate-pulse">LIVE</span>';
+      return `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">${status || 'Terjadwal'}</span>`;
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      state.settings.title = document.getElementById('set-title').value.trim();
+      state.settings.eventDate = document.getElementById('set-date').value.trim();
+      state.settings.deadline = document.getElementById('set-deadline').value.trim();
+      state.settings.regStatus = document.getElementById('set-status').value;
+      state.settings.totalAthletesStat = Number(document.getElementById('set-athletes').value) || 0;
+      state.settings.totalTeamsStat = Number(document.getElementById('set-teams').value) || 0;
+      addLog('Admin memperbarui pengaturan portal.');
+      showToast('Pengaturan berhasil disimpan ke LocalStorage!');
+    }
+
+    function renderAdminNav() {
+      const navList = document.getElementById('admin-nav-list');
+      if (!navList) return;
+      const menu = currentUser && currentUser.role === 'school' ? SCHOOL_MENU : ADMIN_MENU;
+      navList.innerHTML = menu.map(item => {
+        const active = item.id === activeAdminSection;
+        return `<button onclick="activeAdminSection='${item.id}'; toggleAdminSidebar(false); renderAdminNav(); renderAdminSection('${item.id}');" class="w-full px-3 py-2 rounded-xl flex items-center gap-2.5 text-xs font-semibold transition ${active ? 'bg-gold-500 text-navy-950 font-bold shadow' : 'text-slate-300 hover:bg-navy-800 hover:text-white'}">
+          <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+          <span class="truncate">${item.label}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderAdminSection(sec) {
+      const menu = currentUser && currentUser.role === 'school' ? SCHOOL_MENU : ADMIN_MENU;
+      const titleObj = menu.find(m => m.id === sec);
+      const titleEl = document.getElementById('admin-page-title');
+      if (titleEl) titleEl.textContent = titleObj ? titleObj.label : 'Dashboard';
+      const el = document.getElementById('admin-content');
+      if (!el) return;
+
+      // DASHBOARD & FITUR KHUSUS AKUN SEKOLAH
+      if (currentUser && currentUser.role === 'school') {
+        const mySchool = state.schools.find(s => s.id === currentUser.schoolId);
+        if (!mySchool) {
+          el.innerHTML = `<div class="bg-white p-6 rounded-2xl text-rose-600 font-bold">Data sekolah tidak ditemukan. Hubungi Admin.</div>`;
+          return;
+        }
+        const myAthletes = state.athletes.filter(a => a.school === mySchool.name);
+        const myMatches = state.matches.filter(m => m.teamA === mySchool.name || m.teamB === mySchool.name);
+        const myMedals = state.medals.find(m => m.school === mySchool.name) || { gold: 0, silver: 0, bronze: 0 };
+
+        if (sec === 'school-dashboard') {
+          el.innerHTML = `
+            <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white p-6 rounded-2xl mb-6 flex flex-col sm:flex-row sm:items-center gap-4 shadow-lg">
+              ${mySchool.logo
+                ? `<img src="${mySchool.logo}" class="w-16 h-16 rounded-2xl object-cover border-2 border-gold-400 shrink-0" />`
+                : `<div class="w-16 h-16 rounded-2xl bg-gold-500 text-navy-950 font-black text-xl flex items-center justify-center shrink-0">SD</div>`}
+              <div>
+                <div class="text-xs font-bold text-gold-400">AKUN SEKOLAH • NPSN ${mySchool.npsn}</div>
+                <h3 class="text-xl sm:text-2xl font-black">${mySchool.name}</h3>
+                <p class="text-xs text-slate-300 mt-0.5">${mySchool.status} • Kelola profil, logo, dan atlet sekolah Anda. Semua perubahan otomatis tersimpan di LocalStorage.</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Atlet Terdaftar</div><div class="text-3xl font-black text-navy-900 mt-1">${myAthletes.length}</div></div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Jadwal Tanding</div><div class="text-3xl font-black text-navy-900 mt-1">${myMatches.length}</div></div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-amber-600 font-semibold">Medali Emas</div><div class="text-3xl font-black text-amber-600 mt-1">${myMedals.gold}</div></div>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><div class="text-xs text-slate-500 font-semibold">Total Medali</div><div class="text-3xl font-black text-emerald-600 mt-1">${myMedals.gold + myMedals.silver + myMedals.bronze}</div></div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="activeAdminSection='school-profile'; renderAdminNav(); renderAdminSection('school-profile');" class="px-5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-bold text-sm">Lengkapi Profil & Logo</button>
+              <button onclick="activeAdminSection='school-athletes'; renderAdminNav(); renderAdminSection('school-athletes');" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Kelola Atlet Sekolah</button>
+            </div>`;
+        } else if (sec === 'school-profile') {
+          schoolProfileLogoBase64 = mySchool.logo || '';
+          el.innerHTML = `
+            <form onsubmit="handleSaveMySchoolProfile(event)" class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-2xl space-y-4">
+              <h3 class="font-extrabold text-navy-900 text-base">Profil Data Sekolah (${mySchool.npsn})</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div><label class="text-xs font-bold text-slate-600">Nama Sekolah</label><input id="mp-name" value="${mySchool.name}" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+                <div>
+                  <label class="text-xs font-bold text-slate-600">Status</label>
+                  <select id="mp-status" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                    <option value="Negeri" ${mySchool.status==='Negeri'?'selected':''}>Negeri</option>
+                    <option value="Swasta" ${mySchool.status==='Swasta'?'selected':''}>Swasta</option>
+                  </select>
+                </div>
+                <div><label class="text-xs font-bold text-slate-600">Kepala Sekolah / Official</label><input id="mp-official" value="${mySchool.official || ''}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+                <div><label class="text-xs font-bold text-slate-600">Manager / Guru PJOK</label><input id="mp-manager" value="${mySchool.manager || ''}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+                <div><label class="text-xs font-bold text-slate-600">Kontak WhatsApp</label><input id="mp-phone" value="${mySchool.phone || ''}" placeholder="08..." class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+                <div><label class="text-xs font-bold text-slate-600">Alamat Sekolah</label><input id="mp-address" value="${mySchool.address || ''}" placeholder="Desa / Kec. Purwasari" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Logo Sekolah (JPG/PNG — disimpan di LocalStorage)</label>
+                <input type="file" accept="image/*" onchange="previewMySchoolLogo(event)" class="w-full mt-1 text-xs" />
+                <img id="mp-logo-preview" src="${mySchool.logo || ''}" class="${mySchool.logo ? '' : 'hidden'} mt-2 w-20 h-20 rounded-xl object-cover border border-slate-200" />
+              </div>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-sm">Simpan Profil Sekolah</button>
+            </form>`;
+        } else if (sec === 'school-athletes') {
+          el.innerHTML = `
+            <div class="space-y-6">
+              <form onsubmit="handleAddMyAthlete(event)" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-extrabold text-navy-900 mb-3">Daftarkan Atlet Baru — ${mySchool.name}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                  <input id="ma-name" required placeholder="Nama Lengkap Siswa" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <input id="ma-nisn" placeholder="NISN" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <input id="ma-kelas" placeholder="Kelas (mis: 5)" class="px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  <select id="ma-gender" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                    <option value="Putra">Putra</option>
+                    <option value="Putri">Putri</option>
+                  </select>
+                  <select id="ma-cat" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold">
+                    ${CATEGORIES.map(c=>`<option value="${c}">${c}</option>`).join('')}
+                  </select>
+                </div>
+                <button type="submit" class="mt-3 px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Tambahkan Atlet</button>
+              </form>
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-extrabold text-navy-900 mb-3">Daftar Atlet Sekolah Anda (${myAthletes.length})</h3>
+                ${myAthletes.length === 0 ? `<div class="text-sm text-slate-400 py-6 text-center">Belum ada atlet yang didaftarkan.</div>` : `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                      <thead><tr class="bg-slate-100 text-slate-600 uppercase text-[11px]"><th class="p-3">Nama</th><th class="p-3">NISN</th><th class="p-3">Kelas / JK</th><th class="p-3">Cabor</th><th class="p-3 text-right">Aksi</th></tr></thead>
+                      <tbody class="divide-y divide-slate-100">
+                        ${myAthletes.map(a => `
+                          <tr>
+                            <td class="p-3 font-bold text-navy-900">${a.name}</td>
+                            <td class="p-3 text-slate-500">${a.nisn || '-'}</td>
+                            <td class="p-3">${a.kelas || '-'} • ${a.gender || '-'}</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-xs">${a.category}</span></td>
+                            <td class="p-3 text-right"><button onclick="deleteMyAthlete('${a.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                `}
+              </div>
+            </div>`;
+        } else if (sec === 'school-matches') {
+          el.innerHTML = `
+            <div class="space-y-6">
+              <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="font-extrabold text-navy-900 mb-3">Jadwal & Hasil Pertandingan ${mySchool.name}</h3>
+                ${myMatches.length === 0 ? `<div class="text-sm text-slate-400 py-6 text-center">Belum ada jadwal pertandingan untuk sekolah Anda.</div>` : `
+                  <div class="space-y-3">
+                    ${myMatches.map(m => `
+                      <div class="border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                          <span class="px-2 py-0.5 rounded bg-navy-900 text-gold-400 text-[10px] font-bold">${m.category}</span>
+                          <div class="font-bold text-sm text-navy-900 mt-1">${m.teamA} (${m.scoreA}) vs (${m.scoreB}) ${m.teamB}</div>
+                          <div class="text-[11px] text-slate-500">${m.date} • ${m.time} WIB • ${m.venue}</div>
+                        </div>
+                        ${statusBadge(m.status)}
+                      </div>
+                    `).join('')}
+                  </div>
+                `}
+              </div>
+            </div>`;
+        }
+        lucide.createIcons();
+        return;
+      }
+
+      if (sec === 'dashboard') {
+<!-- ... existing code ... -->
+      } else if (sec === 'pengaturan') {
+        el.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <form onsubmit="handleSaveSettings(event)" class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+              <h3 class="font-extrabold text-navy-900">Pengaturan Portal Publik</h3>
+              <div><label class="text-xs font-bold text-slate-600">Judul Event</label><input id="set-title" value="${state.settings.title}" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+              <div><label class="text-xs font-bold text-slate-600">Tanggal Pelaksanaan</label><input id="set-date" value="${state.settings.eventDate}" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+              <div><label class="text-xs font-bold text-slate-600">Batas Akhir Pendaftaran</label><input id="set-deadline" value="${state.settings.deadline}" required class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+              <div>
+                <label class="text-xs font-bold text-slate-600">Status Pendaftaran</label>
+                <select id="set-status" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold">
+                  <option value="Dibuka" ${state.settings.regStatus==='Dibuka'?'selected':''}>Dibuka</option>
+                  <option value="Ditutup" ${state.settings.regStatus==='Ditutup'?'selected':''}>Ditutup</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div><label class="text-xs font-bold text-slate-600">Statistik Atlet</label><input id="set-athletes" type="number" value="${state.settings.totalAthletesStat}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+                <div><label class="text-xs font-bold text-slate-600">Statistik Tim</label><input id="set-teams" type="number" value="${state.settings.totalTeamsStat}" class="w-full mt-1 px-3 py-2 rounded-xl border border-slate-300 text-sm" /></div>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-bold text-sm">Simpan Pengaturan</button>
+            </form>
+
+            <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 h-fit">
+              <h3 class="font-extrabold text-navy-900 flex items-center gap-2"><i data-lucide="database" class="w-5 h-5 text-emerald-600"></i> Penyimpanan LocalStorage & Backup</h3>
+              <p class="text-xs text-slate-500">Semua data sekolah, akun, atlet, jadwal, skor, dan pengaturan disimpan secara lokal di browser ini.</p>
+              <div class="flex flex-col gap-2.5">
+                <button onclick="saveState(true)" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="save" class="w-4 h-4"></i> Simpan Perubahan Sekarang
+                </button>
+                <button onclick="exportBackupJSON()" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="download" class="w-4 h-4"></i> Ekspor Backup JSON
+                </button>
+                <button onclick="document.getElementById('backup-json-file').click()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="upload" class="w-4 h-4"></i> Impor Backup JSON
+                </button>
+                <input id="backup-json-file" type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+                <button onclick="resetAllDataToDefault()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs flex items-center justify-center gap-2">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset Data ke Default
+                </button>
+              </div>
+            </div>
+          </div>`;
+      } else if (sec === 'laporan') {
+        el.innerHTML = `
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="font-extrabold text-navy-900">Audit Log & Aktivitas Sistem</h3>
+            ${state.auditLogs.length === 0 ? `<div class="text-sm text-slate-400">Belum ada aktivitas tercatat.</div>` : `
+              <div class="space-y-2 max-h-[60vh] overflow-y-auto">
+                ${state.auditLogs.map(log => `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                    <div><span class="font-bold text-navy-900">${log.user}:</span> ${log.action}</div>
+                    <span class="text-slate-400 shrink-0">${log.time}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>`;
+      }
+      lucide.createIcons();
+    }
+
+    function previewMySchoolLogo(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        schoolProfileLogoBase64 = ev.target.result;
+        const img = document.getElementById('mp-logo-preview');
+        img.src = schoolProfileLogoBase64;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveMySchoolProfile(e) {
+      e.preventDefault();
+      const mySchool = state.schools.find(s => s.id === currentUser.schoolId);
+      if (!mySchool) return;
+      const oldName = mySchool.name;
+      mySchool.name = document.getElementById('mp-name').value.trim();
+      mySchool.status = document.getElementById('mp-status').value;
+      mySchool.official = document.getElementById('mp-official').value.trim();
+      mySchool.manager = document.getElementById('mp-manager').value.trim();
+      mySchool.phone = document.getElementById('mp-phone').value.trim();
+      mySchool.address = document.getElementById('mp-address').value.trim();
+      if (schoolProfileLogoBase64) mySchool.logo = schoolProfileLogoBase64;
+      if (oldName !== mySchool.name) {
+        state.athletes.forEach(a => { if (a.school === oldName) a.school = mySchool.name; });
+      }
+      addLog(`Akun sekolah memperbarui profil: ${mySchool.name}.`);
+      renderAdminSection('school-profile');
+      showToast('Profil & logo sekolah tersimpan ke LocalStorage!');
+    }
+
+    function handleAddMyAthlete(e) {
+      e.preventDefault();
+      const mySchool = state.schools.find(s => s.id === currentUser.schoolId);
+      if (!mySchool) return;
+      const a = {
+        id: 'a-' + Date.now(),
+        name: document.getElementById('ma-name').value.trim(),
+        nisn: document.getElementById('ma-nisn').value.trim(),
+        kelas: document.getElementById('ma-kelas').value.trim(),
+        gender: document.getElementById('ma-gender').value,
+        school: mySchool.name,
+        category: document.getElementById('ma-cat').value,
+        role: 'Atlet'
+      };
+      state.athletes.unshift(a);
+      addLog(`Akun ${mySchool.name} mendaftarkan atlet: ${a.name} (${a.category}).`);
+      renderAdminSection('school-athletes');
+      showToast(`Atlet ${a.name} berhasil didaftarkan!`);
+    }
+
+    function deleteMyAthlete(id) {
+      state.athletes = state.athletes.filter(a => a.id !== id);
+      addLog('Menghapus data atlet sekolah.');
+      renderAdminSection('school-athletes');
+      showToast('Data atlet dihapus.', 'info');
+    }
+
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_simpo_purwasari_sd_2026_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh!');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.schools || !parsed.settings) throw new Error('Struktur JSON tidak valid');
+          state = parsed;
+          if (!state.users) state.users = JSON.parse(JSON.stringify(DEFAULT_DATA.users));
+          saveState(false);
+          addLog('Impor backup JSON berhasil dipulihkan.');
+          renderAdminSection(activeAdminSection);
+          showToast('Backup JSON berhasil dipulihkan ke LocalStorage!');
+        } catch (err) {
+          showToast('File JSON tidak valid!', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllDataToDefault() {
+      state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState(false);
+      showToast('Seluruh data telah direset ke default!', 'info');
+      renderAdminSection(activeAdminSection);
+    }
+
+    function refreshAllPublic() {
+      try {
+        if (typeof renderPublicHero === 'function') renderPublicHero();
+        if (typeof renderPublicStats === 'function') renderPublicStats();
+        if (typeof renderPublicTab === 'function') renderPublicTab(activePublicTab);
+        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      } catch (err) {
+        console.error('Gagal memperbarui tampilan publik:', err);
+      }
+    }
+
+    function updateCountdown() {
+      try {
+        const target = new Date('2026-12-18T07:30:00+07:00').getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        const pad = n => String(n).padStart(2, '0');
+        const dEl = document.getElementById('cd-days');
+        const hEl = document.getElementById('cd-hours');
+        const mEl = document.getElementById('cd-mins');
+        const sEl = document.getElementById('cd-secs');
+        if (dEl) dEl.textContent = pad(days);
+        if (hEl) hEl.textContent = pad(hours);
+        if (mEl) mEl.textContent = pad(mins);
+        if (sEl) sEl.textContent = pad(secs);
+      } catch (err) {
+        console.error('Gagal memperbarui countdown:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStorageIndicators();
+      refreshAllPublic();
+      updateCountdown();
+    });
+  </script>
+</body>
+</html>
